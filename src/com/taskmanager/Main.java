@@ -121,7 +121,7 @@ public class Main extends JFrame {
         }
     }
 
-    private void loadTasks() {
+    private void loadTasks() {S
         tableModel.setRowCount(0);
         List<Task> tasks = taskDAO.getAllTasks();
         for (Task task : tasks) {

@@ -14,3 +14,17 @@ CREATE TABLE tasks (
     description TEXT,
     status VARCHAR(50)
 );
+How to Run
+1. clone the repository
+2. create a MySQL database named taskmanager
+3. create database credentials in DBConnection.java
+5. Run Main.java
+
+Project Structure
+src/com/taskmanager/
+Main.java
+Task.java
+TaskDao.java
+DBConnection.java
+Autor
+Yasmin Esmail

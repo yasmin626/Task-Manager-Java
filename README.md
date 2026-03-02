@@ -17,7 +17,16 @@ The application allows users to create, view, update, and manage tasks in a grap
 ## Screenshots
 ![Task Manager UI](screenshot.png)
 
-  
+## Database
+The application uses a MySQL database with a `tasks` table:
+```sql
+CREATE TABLE tasks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255),
+    description TEXT,
+    status VARCHAR(50)
+);
+```  
    
 ## How to Run
 1. clone the repository
@@ -33,15 +42,7 @@ src/com/taskmanager/
 - Task.java
 - TaskDao.java
 - DBConnection.java
-## Database
-The application uses a MySQL database with a `tasks` table:
-```sql
-CREATE TABLE tasks (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(255),
-    description TEXT,
-    status VARCHAR(50)
-);
+
   
 ## Autor
 Yasmin Esmail

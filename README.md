@@ -16,6 +16,23 @@ The application allows users to create, view, update, and manage tasks in a grap
 - IntelliJ IDEA
 ## Screenshots
 ![Task Manager UI](screenshot.png)
+
+  
+   
+## How to Run
+1. clone the repository
+2. create a MySQL database named taskmanager
+3. create database credentials in DBConnection.java
+5. Run Main.java
+
+
+
+## Project Structure
+src/com/taskmanager/
+- Main.java
+- Task.java
+- TaskDao.java
+- DBConnection.java
 ## Database
 The application uses a MySQL database with a `tasks` table:
 ```sql
@@ -26,23 +43,6 @@ CREATE TABLE tasks (
     status VARCHAR(50)
 );
   
-  
-   
- How to Run
-1. clone the repository
-2. create a MySQL database named taskmanager
-3. create database credentials in DBConnection.java
-5. Run Main.java
-
-
-
- Project Structure
-src/com/taskmanager/
-- Main.java
-- Task.java
-- TaskDao.java
-- DBConnection.java
-
- Autor
+## Autor
 Yasmin Esmail
 

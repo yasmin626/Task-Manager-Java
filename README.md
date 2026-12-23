@@ -16,7 +16,7 @@ The application allows users to create, view, update, and manage tasks in a grap
 - JDBC
 - IntelliJ IDEA
 ## Screenshots
-![Task Manager UI](screenshot.png)
+![Task Manager UI](screenshot.png.png)
 
 ## Database
 The application uses a MySQL database with a `tasks` table:

@@ -4,6 +4,7 @@ The application allows users to create, view, update, and manage tasks in a grap
 ## Features
 - Add new tasks
 - View all tasks in a table
+- Edit tasks
 - Mark tasks as done
 - Delete tasks
 - Persistent storage using MySQL database

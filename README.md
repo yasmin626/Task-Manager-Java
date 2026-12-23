@@ -29,10 +29,12 @@ CREATE TABLE tasks (
 ```  
    
 ## How to Run
-1. clone the repository
-2. create a MySQL database named taskmanager
-3. create database credentials in DBConnection.java
-5. Run Main.java
+1. Clone the repository
+2. Create a MySQL database named `todo_db`
+3. Import `todo_db.sql`
+4. Add the MySQL Connector/J library to the project
+5. Set your database user and password in `DBConnection.java`
+6. Run `Main.java`
 
 
 

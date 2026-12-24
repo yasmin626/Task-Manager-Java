@@ -24,6 +24,15 @@ public class Main extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         Connection conn = DBConnection.getConnection();
+        if (conn == null) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "No connection to the database. Please start MySQL and try again.",
+                    "Database error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            System.exit(1);
+        }
         taskDAO = new TaskDAO(conn);
         String[] columns = {"ID", "Title", "Description", "Status"};
         tableModel = new DefaultTableModel(columns, 0);
@@ -57,8 +66,17 @@ public class Main extends JFrame {
             int selectedRow = taskTable.getSelectedRow();
             if (selectedRow >= 0) {
                 int id = (int) tableModel.getValueAt(selectedRow, 0);
-                taskDAO.deleteTask(id);
-                loadTasks();
+                String title = (String) tableModel.getValueAt(selectedRow, 1);
+                int answer = JOptionPane.showConfirmDialog(
+                        this,
+                        "Delete task \"" + title + "\"?",
+                        "Delete Task",
+                        JOptionPane.YES_NO_OPTION
+                );
+                if (answer == JOptionPane.YES_OPTION) {
+                    taskDAO.deleteTask(id);
+                    loadTasks();
+                }
             }
         });
         JPanel panel = new JPanel(new BorderLayout());
@@ -98,6 +116,10 @@ public class Main extends JFrame {
                 JOptionPane.OK_CANCEL_OPTION
         );
         if (option == JOptionPane.OK_OPTION) {
+            if (titleField.getText().isBlank()) {
+                JOptionPane.showMessageDialog(this, "Please enter a title.");
+                return;
+            }
             taskDAO.updateTask(id, titleField.getText(), descField.getText());
             loadTasks();
         }
@@ -113,14 +135,20 @@ public class Main extends JFrame {
 
     private void openAddDialog() {
         String title = JOptionPane.showInputDialog(this, "Task title:");
+        if (title == null) {
+            return;
+        }
+        if (title.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Please enter a title.");
+            return;
+        }
         String desc = JOptionPane.showInputDialog(this, "Task description:");
-        if (title != null && desc != null) {
+        if (desc != null) {
             Task task = new Task(title, desc, "open");
             taskDAO.addTask(task);
             loadTasks();
         }
     }
-
     private void loadTasks() {
         tableModel.setRowCount(0);
         List<Task> tasks = taskDAO.getAllTasks();

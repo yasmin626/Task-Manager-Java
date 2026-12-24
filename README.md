@@ -45,7 +45,8 @@ src/com/taskmanager/
 - Task.java
 - TaskDao.java
 - DBConnection.java
-
+## Testing
+Manual test cases, bug reports and retest results: [testfaelle.md](testfaelle.md) (German)
   
 ## Autor
 Yasmin Esmail
